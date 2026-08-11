@@ -1,0 +1,595 @@
+/* Darker override for both GTK 3 and GTK 4 / libadwaita. */
+
+/* ---- Palette ---- */
+
+@define-color d_base       #000808;
+@define-color d_bg         #050e0e;
+@define-color d_raised     #0b1616;
+@define-color d_hover      #131f1f;
+@define-color d_active     #1a2828;
+@define-color d_border     #101c1c;
+@define-color d_fg         #c8d3d3;
+@define-color d_fg_dim     #7b8888;
+@define-color d_fg_bright  #eef6f6;
+
+/* ---- GTK 3 named colors ---- */
+
+@define-color theme_bg_color            @d_bg;
+@define-color theme_fg_color            @d_fg;
+@define-color theme_base_color          @d_base;
+@define-color theme_text_color          @d_fg;
+@define-color theme_unfocused_bg_color  @d_bg;
+@define-color theme_unfocused_fg_color  @d_fg_dim;
+@define-color theme_unfocused_base_color @d_base;
+@define-color theme_unfocused_text_color @d_fg_dim;
+@define-color insensitive_bg_color      @d_bg;
+@define-color insensitive_fg_color      @d_fg_dim;
+@define-color insensitive_base_color    @d_base;
+@define-color borders                   @d_border;
+@define-color unfocused_borders         @d_border;
+@define-color wm_bg                     @d_bg;
+@define-color wm_bg_unfocused           @d_bg;
+@define-color wm_border                 @d_border;
+@define-color wm_border_unfocused       @d_border;
+@define-color menu_color                @d_raised;
+@define-color popover_bg_color          @d_raised;
+@define-color content_view_bg           @d_base;
+@define-color text_view_bg              @d_base;
+@define-color tooltip_bg_color          @d_raised;
+@define-color tooltip_fg_color          @d_fg_bright;
+
+/* ---- GTK 4 / libadwaita named colors ---- */
+
+@define-color window_bg_color            @d_bg;
+@define-color window_fg_color            @d_fg;
+@define-color view_bg_color              @d_base;
+@define-color view_fg_color              @d_fg;
+@define-color headerbar_bg_color         @d_raised;
+@define-color headerbar_fg_color         @d_fg;
+@define-color headerbar_border_color     @d_border;
+@define-color headerbar_backdrop_color   @d_bg;
+@define-color headerbar_shade_color      rgba(0, 0, 0, 0.5);
+@define-color popover_fg_color           @d_fg;
+@define-color dialog_bg_color            @d_bg;
+@define-color dialog_fg_color            @d_fg;
+@define-color card_bg_color              @d_raised;
+@define-color card_fg_color              @d_fg;
+@define-color sidebar_bg_color           @d_bg;
+@define-color sidebar_fg_color           @d_fg;
+@define-color sidebar_backdrop_color     @d_bg;
+@define-color sidebar_shade_color        rgba(0, 0, 0, 0.5);
+@define-color secondary_sidebar_bg_color @d_bg;
+@define-color secondary_sidebar_fg_color @d_fg;
+@define-color thumbnail_bg_color         @d_raised;
+@define-color thumbnail_fg_color         @d_fg;
+@define-color shade_color                rgba(0, 0, 0, 0.55);
+@define-color scrollbar_outline_color    @d_border;
+
+/* ---- Surfaces ---- */
+
+window,
+dialog,
+.background,
+.solid-csd,
+paned,
+box,
+grid,
+stack,
+viewport,
+frame {
+  background-color: @d_bg;
+  color: @d_fg;
+}
+
+scrolledwindow,
+.view,
+textview,
+textview text,
+treeview.view,
+iconview,
+columnview,
+listview,
+gridview,
+flowbox {
+  background-color: @d_base;
+  color: @d_fg;
+}
+
+.sidebar,
+placessidebar,
+placessidebar list,
+stacksidebar,
+.navigation-sidebar {
+  background-color: @d_bg;
+  color: @d_fg;
+  border-color: @d_border;
+}
+
+separator,
+.separator {
+  background-color: @d_border;
+  color: @d_border;
+}
+
+/* ---- Header bars and title bars ---- */
+
+headerbar,
+.titlebar,
+.csd .titlebar,
+actionbar,
+searchbar > revealer > box,
+toolbar,
+.toolbar,
+menubar,
+.menubar,
+#location-toolbar,
+statusbar {
+  background-color: @d_raised;
+  background-image: none;
+  color: @d_fg;
+  border-color: @d_border;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop,
+menubar:backdrop,
+toolbar:backdrop {
+  background-color: @d_bg;
+  color: @d_fg_dim;
+}
+
+/* xfwm4 with compositing off draws like an opaque slab instead of what i want so i had to do this */
+
+decoration,
+decoration:backdrop,
+.csd decoration,
+.csd decoration:backdrop,
+window.csd decoration,
+window.csd decoration:backdrop {
+  background-color: @d_raised;
+  border-color: @d_border;
+  box-shadow: none;
+  margin: 0;
+}
+
+/* ---- Buttons ---- */
+
+button,
+button.flat:hover,
+spinbutton button,
+combobox button,
+menubutton button,
+splitbutton > button {
+  background-image: none;
+  background-color: @d_raised;
+  color: @d_fg;
+  border: 1px solid @d_border;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+button.flat,
+button.text-button.flat,
+button.image-button.flat,
+button.link,
+toolbar button {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+button:hover,
+button.flat:hover,
+combobox button:hover,
+menubutton button:hover {
+  background-color: @d_hover;
+  color: @d_fg_bright;
+  border-color: @d_border;
+}
+
+button:active,
+button:checked,
+button.flat:checked,
+button:active:hover,
+button:checked:hover {
+  background-color: @d_active;
+  color: @d_fg_bright;
+  border-color: @d_border;
+}
+
+button:disabled,
+button.flat:disabled {
+  background-color: @d_bg;
+  color: @d_fg_dim;
+  border-color: @d_border;
+}
+
+/* ---- Window controls ---- */
+
+headerbar windowcontrols button,
+.titlebar windowcontrols button,
+windowcontrols button,
+headerbar button.titlebutton,
+.titlebar button.titlebutton,
+button.titlebutton {
+  background-image: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: @d_fg_bright;
+  opacity: 1;
+  -gtk-icon-shadow: none;
+}
+
+windowcontrols button image,
+button.titlebutton image {
+  color: @d_fg_bright;
+  opacity: 1;
+}
+
+headerbar windowcontrols button:hover,
+.titlebar windowcontrols button:hover,
+windowcontrols button:hover,
+headerbar button.titlebutton:hover,
+.titlebar button.titlebutton:hover,
+button.titlebutton:hover {
+  background-color: #2a3a3a;
+  color: #ffffff;
+  border-color: #3a4c4c;
+}
+
+headerbar windowcontrols button:active,
+.titlebar windowcontrols button:active,
+windowcontrols button:active,
+headerbar button.titlebutton:active,
+.titlebar button.titlebutton:active,
+button.titlebutton:active {
+  background-color: #3a4c4c;
+  color: #ffffff;
+}
+
+windowcontrols button.close:hover,
+button.titlebutton.close:hover {
+  background-color: #a33a3a;
+  border-color: #a33a3a;
+  color: #ffffff;
+}
+
+windowcontrols button:backdrop,
+button.titlebutton:backdrop {
+  color: @d_fg_dim;
+  background-color: transparent;
+}
+
+/* ---- Entries ---- */
+
+entry,
+spinbutton,
+searchentry,
+entry.search,
+.entry {
+  background-image: none;
+  background-color: @d_base;
+  color: @d_fg;
+  border: 1px solid @d_border;
+  box-shadow: none;
+  caret-color: @d_fg_bright;
+}
+
+entry:focus,
+spinbutton:focus,
+searchentry:focus {
+  background-color: @d_base;
+  color: @d_fg_bright;
+}
+
+entry:disabled,
+spinbutton:disabled {
+  background-color: @d_bg;
+  color: @d_fg_dim;
+}
+
+entry placeholder,
+entry image,
+entry progress trough {
+  color: @d_fg_dim;
+}
+
+/* ---- Menus and popovers ---- */
+
+menu,
+.menu,
+popover,
+popover.background,
+popover > contents,
+popover > arrow,
+.context-menu {
+  background-color: @d_raised;
+  color: @d_fg;
+  border: 1px solid @d_border;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+}
+
+menuitem,
+modelbutton,
+popover modelbutton {
+  color: @d_fg;
+  background-color: transparent;
+}
+
+menuitem:hover,
+modelbutton:hover,
+popover modelbutton:hover {
+  background-color: @d_hover;
+  color: @d_fg_bright;
+}
+
+menuitem:disabled,
+modelbutton:disabled {
+  color: @d_fg_dim;
+}
+
+tooltip,
+tooltip.background,
+tooltip > box {
+  background-color: @d_raised;
+  color: @d_fg_bright;
+  border: 1px solid @d_border;
+}
+
+/* ---- Lists, tree views, columns ---- */
+
+list,
+list row,
+listview row,
+columnview row,
+row.activatable {
+  background-color: @d_base;
+  color: @d_fg;
+}
+
+list row:hover,
+listview row:hover,
+columnview row:hover,
+row.activatable:hover,
+treeview.view:hover {
+  background-color: @d_hover;
+}
+
+treeview.view header button,
+columnview header button,
+treeview.view header button:hover {
+  background-image: none;
+  background-color: @d_raised;
+  color: @d_fg;
+  border-color: @d_border;
+  text-shadow: none;
+}
+
+treeview.view header button:hover {
+  background-color: @d_hover;
+  color: @d_fg_bright;
+}
+
+treeview.view:disabled {
+  color: @d_fg_dim;
+}
+
+/* ---- Notebooks and tabs ---- */
+
+notebook > header,
+notebook > header.top,
+notebook > header.bottom,
+notebook > header.left,
+notebook > header.right,
+tabbar,
+tabbar .box {
+  background-color: @d_bg;
+  border-color: @d_border;
+}
+
+notebook > header > tabs > tab,
+tabbar tab {
+  background-color: @d_bg;
+  color: @d_fg_dim;
+  border-color: @d_border;
+}
+
+notebook > header > tabs > tab:checked,
+tabbar tab:checked {
+  background-color: @d_raised;
+  color: @d_fg_bright;
+}
+
+notebook > header > tabs > tab:hover,
+tabbar tab:hover {
+  color: @d_fg;
+  background-color: @d_hover;
+}
+
+notebook > stack {
+  background-color: @d_base;
+}
+
+/* ---- Scrollbars ---- */
+
+scrollbar,
+scrollbar.horizontal,
+scrollbar.vertical {
+  background-color: @d_bg;
+  border-color: @d_border;
+}
+
+scrollbar trough {
+  background-color: @d_bg;
+}
+
+scrollbar slider {
+  background-color: #2b3838;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  min-width: 8px;
+  min-height: 8px;
+}
+
+scrollbar slider:hover {
+  background-color: #3d4c4c;
+}
+
+scrollbar slider:active {
+  background-color: #526363;
+}
+
+scrollbar slider:disabled {
+  background-color: @d_border;
+}
+
+/* ---- Default accent controls ---- */
+
+switch:not(:checked) {
+  background-color: @d_raised;
+  border: 1px solid @d_border;
+  color: @d_fg_dim;
+}
+
+switch:not(:checked) slider {
+  background-color: @d_fg_dim;
+  border-color: @d_border;
+}
+
+check:not(:checked):not(:indeterminate),
+radio:not(:checked):not(:indeterminate) {
+  background-image: none;
+  background-color: @d_base;
+  border: 1px solid @d_border;
+  color: @d_fg;
+}
+
+scale trough,
+progressbar trough,
+levelbar trough {
+  background-color: @d_raised;
+  border: 1px solid @d_border;
+}
+
+scale slider {
+  background-color: @d_fg_dim;
+  border-color: @d_border;
+}
+
+/* ---- Infobars and misc ---- */
+
+infobar,
+.app-notification,
+expander-widget,
+calendar {
+  background-color: @d_raised;
+  color: @d_fg;
+  border-color: @d_border;
+}
+
+calendar:indeterminate {
+  color: @d_fg_dim;
+}
+
+label,
+.dim-label {
+  text-shadow: none;
+}
+
+.dim-label,
+label:disabled {
+  color: @d_fg_dim;
+}
+
+assistant .sidebar,
+.linked > button {
+  border-color: @d_border;
+}
+
+/* ---- Thunar / Xfce specifics ---- */
+
+.thunar .standard-view,
+.thunar .view,
+.thunar iconview,
+.thunar treeview.view {
+  background-color: @d_base;
+  color: @d_fg;
+}
+
+.thunar .sidebar,
+.thunar .shortcuts-pane,
+.thunar .sidebar-pane {
+  background-color: @d_bg;
+  color: @d_fg;
+}
+
+.thunar #location-toolbar,
+.thunar toolbar,
+.thunar .path-bar button {
+  background-color: @d_raised;
+  color: @d_fg;
+  border-color: @d_border;
+}
+
+.thunar .path-bar button:hover {
+  background-color: @d_hover;
+  color: @d_fg_bright;
+}
+
+.xfce4-panel,
+.xfce4-panel button {
+  background-color: @d_bg;
+  color: @d_fg;
+}
+
+/* ---- Desktop icon view (xfdesktop) ---- */
+
+@define-color desktop_sel_bg #3584e4;       /* rubberband drag-box accent      */
+@define-color desktop_icon_sel_bg #d61ac4;  /* selected icon fill with magenta */
+@define-color desktop_sel_fg #ffffff;       /* selected label text             */
+
+XfdesktopIconView.view,
+#XfdesktopIconView.view {
+  background-color: transparent;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+XfdesktopIconView.view:active,
+XfdesktopIconView.view:selected,
+XfdesktopIconView.view:selected:focus,
+XfdesktopIconView.view:hover:selected,
+#XfdesktopIconView.view:selected {
+  background-color: @desktop_icon_sel_bg;
+  color: @desktop_sel_fg;
+  border-radius: 4px;
+  text-shadow: none;
+}
+
+XfdesktopIconView.view label:selected,
+XfdesktopIconView.view .label:selected {
+  color: @desktop_sel_fg;
+}
+
+/* ---- Rubber-band drag selection  ---- */
+
+.rubberband,
+rubberband,
+.content-view .rubberband,
+.content-view rubberband,
+treeview.view rubberband,
+flowbox rubberband,
+XfdesktopIconView.view.rubberband,
+XfdesktopIconView.view rubberband,
+.thunar .view.rubberband,
+.thunar .view rubberband,
+.thunar .standard-view .rubberband,
+.thunar iconview.rubberband,
+.thunar treeview.view rubberband,
+.standard-view .view.rubberband,
+.standard-view .view rubberband {
+  background-color: alpha(@desktop_sel_bg, 0.12);
+  border: 1px solid @desktop_sel_bg;
+}
