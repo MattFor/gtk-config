@@ -315,6 +315,16 @@ popover > arrow,
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
 }
 
+/* Same cause as decoration above: a popover is its own surface, and with compositing off
+   the margin GTK reserves for its shadow is painted opaque, over the menu bar too. */
+
+popover,
+popover.background,
+popover > contents,
+popover > arrow {
+    box-shadow: none;
+}
+
 menuitem,
 modelbutton,
 popover modelbutton {
