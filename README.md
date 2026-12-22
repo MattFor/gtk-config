@@ -5,7 +5,7 @@
 My custom GTK config for my Void Linux machine: a darker override on top of Adwaita-dark, with the Microdeck3
 window borders for Xfwm4.
 
-![Thunar and Mousepad on XFCE with the darker colours and the Microdeck3 window borders; Mousepad shows the palette at the top of gtk.css](docs/images/desktop.png)
+![Mousepad with the palette of gtk.css, Thunar and the Appearance settings on XFCE, in the darker colours with the Microdeck3 window borders](docs/images/desktop.png)
 
 ## Install
 
